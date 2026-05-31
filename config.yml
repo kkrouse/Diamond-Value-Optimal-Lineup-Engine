@@ -1,0 +1,65 @@
+## Lineup engine configuration. Edit values here, not in code.
+
+years:
+  start: 1976
+  end:   2026
+
+# Composite score weights. Must sum to 1.0.
+# Stats are z-scored within season-year before weighting so eras are comparable.
+stat_weights:
+  wOBA:     0.30
+  wRC_plus: 0.25
+  ISO:      0.15
+  BB_K:     0.15   # BB% minus K%
+  BsR:      0.15
+
+# As-of stats blend. seasonal + recent must sum to 1.0.
+asof_blend:
+  seasonal: 0.70   # season-to-date through (date - 1)
+  recent:   0.30   # trailing 30 days through (date - 1)
+
+# Recency window length in days.
+recency_window_days: 30
+
+# Minimum plate appearances required to be eligible.
+# Tracks two thresholds: early-season relaxed, mid/late strict.
+min_pa:
+  before_may15: 30
+  after_may15:  100
+
+# Positions in the lineup. One player per slot, no duplicates.
+# DH only applies AL games pre-2022; from 2022 onward DH is universal.
+positions:
+  - C
+  - 1B
+  - 2B
+  - 3B
+  - SS
+  - LF
+  - CF
+  - RF
+  - DH
+
+# Position eligibility: a player qualifies at a position if he has
+# started >= this many games there in the current season-to-date.
+position_eligibility_min_starts: 5
+
+# Tier 1 enhancements:
+# - use_park_factors:   square-root park-adjustment to wOBA event contributions
+# - use_re24:           RE24 base/out-state expected-runs estimator
+# - use_platoon_splits: per-batter vs-LHP and vs-RHP composites, applied based
+#                       on tonight's opposing starter handedness
+# Defaults all true. Set to false to fall back to the simpler models.
+use_park_factors:   true
+use_re24:           true
+use_platoon_splits: true
+
+# Paths (relative to project root).
+paths:
+  data_dir:      "data"
+  out_dir:       "out"
+  retrosheet:    "data/retrosheet"
+  lahman:        "data/lahman"
+  fangraphs:     "data/fangraphs"
+  lineups_dir:   "out/lineups"
+  summaries_dir: "out/summaries"

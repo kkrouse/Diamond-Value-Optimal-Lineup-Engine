@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.lineup.live-refresh</string>
+
+  <!-- What to run: Rscript refresh_live.R -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/Rscript</string>
+    <string>/Users/kylekrousejr/baseball-lineup-engine/refresh_live.R</string>
+  </array>
+
+  <!-- Run every day at 07:00 local time. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <!-- Working directory + logs. -->
+  <key>WorkingDirectory</key>
+  <string>/Users/kylekrousejr/baseball-lineup-engine</string>
+  <key>StandardOutPath</key>
+  <string>/Users/kylekrousejr/baseball-lineup-engine/out/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/kylekrousejr/baseball-lineup-engine/out/launchd.err.log</string>
+
+  <!-- If the Mac was asleep at 7am, run as soon as it wakes. -->
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

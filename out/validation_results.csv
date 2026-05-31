@@ -1,0 +1,15 @@
+suite,test,dimension,value,threshold,status,detail
+Basic,1,Hall of Fame overlap,14,12,PASS,14/30 top-by-days players are HOFers (rest PED-blocked or active)
+Basic,2,FanGraphs wRC+ ranking agreement,0.52,0.50,PASS,Top-15 per-season overlap with FG wRC+ leaders
+Basic,3,Stat realism (wOBA error),0.056,0.10,PASS,5.6% mean wOBA error vs FG across 6970 player-seasons
+Basic,3,Stat realism (wRC+ error),0.065,0.20,PASS,6.5% mean wRC+ error vs FG
+Basic,4,Era stability,0.084,0.30,PASS,SD of decade-mean composite (cross-era comparable)
+Basic,5,Lineup stability (platoon-aware),3.8,3.5,PASS,Day-to-day roster overlap of 9 (platoon churn expected)
+Basic,6,Platoon advantage rate,0.66,0.55,PASS,66% of platoon picks favor opposite-hand matchup
+Basic,7,Statcast xwOBA correlation,0.663,0.65,PASS,Our wOBA vs MLB Statcast xwOBA (2015+)
+Basic,8,FanGraphs WPA correlation,0.823,0.75,PASS,Our WPA vs FG published WPA across 4638 player-seasons
+Advanced,A,Predictive validity (out-of-sample),0.441,0.30,PASS,1st-half composite predicts 2nd-half wOBA (n=716)
+Advanced,B,Year-over-year reliability,0.547,0.45,PASS,Season N wOBA predicts season N+1 (n=434 pairs)
+Advanced,C,Split-half reliability (250 PA),0.470,0.45,PASS,Odd-vs-even games at stabilized sample (n=396)
+Advanced,D,External WAR correlation,0.760,0.70,PASS,Our Off vs FanGraphs WAR (Off vs FG Offense r=0.82)
+Advanced,E,Look-ahead leakage audit,0,0,PASS,Exact: as-of stats use only prior data (zero leakage)

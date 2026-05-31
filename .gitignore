@@ -1,0 +1,14 @@
+data/lahman/*
+data/retrosheet/*
+data/fangraphs/*
+out/lineups/*
+out/summaries/*
+!data/lahman/.gitkeep
+!data/retrosheet/.gitkeep
+!data/fangraphs/.gitkeep
+!out/lineups/.gitkeep
+!out/summaries/.gitkeep
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user

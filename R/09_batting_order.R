@@ -16,16 +16,23 @@
 ## maximizes total fit -> the optimal batting order.
 
 # Slot profiles: weights on (onbase, power, overall). Rows = slots 1..9.
+#
+# DESIGN (per Tango's "The Book"): overall talent is the PRIMARY driver and
+# DESCENDS slot 1 -> 9, so your best hitters fill the highest-PA slots and never
+# fall to the bottom. On-base and power are SECONDARY tilts: OBP up top (1-2),
+# power in the heart (3-4-5). The "overall" weights below descend monotonically
+# (with 2 and 4 emphasized, the modern best-hitter slots) which guarantees an
+# elite all-around bat lands in the top third regardless of its OBP/power mix.
 BATTING_SLOT_PROFILES <- rbind(
-  c(0.60, 0.05, 0.35),  # 1 leadoff: on-base + speed-ish, table setter
-  c(0.45, 0.15, 0.40),  # 2: best pure hitter, high OBP (modern 2-hole)
-  c(0.25, 0.30, 0.45),  # 3: strong all-around
-  c(0.10, 0.60, 0.30),  # 4 cleanup: power
-  c(0.10, 0.50, 0.40),  # 5: secondary power
-  c(0.25, 0.25, 0.50),  # 6: best of the rest
-  c(0.30, 0.20, 0.50),  # 7
-  c(0.35, 0.15, 0.50),  # 8
-  c(0.35, 0.20, 0.45)   # 9: "second leadoff" -- slight on-base tilt
+  c(0.30, 0.05, 0.65),  # 1 leadoff: top-tier hitter, on-base tilt
+  c(0.25, 0.10, 0.65),  # 2: BEST overall hitter (modern 2-hole), slight OBP
+  c(0.15, 0.20, 0.62),  # 3: elite all-around
+  c(0.08, 0.32, 0.60),  # 4 cleanup: elite + most power
+  c(0.10, 0.28, 0.55),  # 5: strong + secondary power
+  c(0.18, 0.20, 0.48),  # 6
+  c(0.22, 0.16, 0.40),  # 7
+  c(0.26, 0.14, 0.34),  # 8
+  c(0.30, 0.16, 0.32)   # 9: "second leadoff" tilt
 )
 
 # z-score helper (population sd; safe on tiny n).

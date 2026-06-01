@@ -140,6 +140,11 @@ ui <- page_navbar(
         p(class = "muted", "Pulls 2026 season-to-date stats from MLB's official",
           "Stats API and builds today's best lineup. Rate-stat composite",
           "(no park/platoon/WPA — those need full play-by-play)."),
+        p(class = "muted", tags$em(
+          "Note: wOBA is model-computed from box-score components using the same",
+          "method as the 1976–2025 history, so it runs ~4–6% off FanGraphs'",
+          "published figures. This is intentional — one consistent formula across",
+          "all eras. Player rankings are unaffected (uniform scaling).")),
         sliderInput("live_minpa", "Min plate appearances", min = 30, max = 200,
                     value = 80, step = 10),
         actionButton("refresh_live", "Refresh from MLB API",

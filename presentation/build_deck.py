@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diamond Value — editorial teaching deck (python-pptx).
+"""Diamond Value, editorial teaching deck (python-pptx).
 
 Audience: smart people who have NEVER seen baseball analytics. Every term is
 defined in plain English with an analogy. Editorial / FanGraphs-pro look:
@@ -95,7 +95,7 @@ text(s,0.88,2.3,11.4,2.2,[
     {"t":"Diamond Value","sz":60,"b":True,"c":ICE,"font":SERIF,"sa":4},
     {"t":"A 50-Year MLB Optimal Lineup Engine","sz":26,"c":MIST,"font":SERIF,"i":True}])
 text(s,0.92,4.65,11.0,0.8,[{"t":"How a computer learned to pick the best baseball "
-    "lineup for any day in history — explained from the ground up, for anyone.",
+    "lineup for any day in history, explained from the ground up, for anyone.",
     "sz":15,"c":MIST,"font":SANS,"lh":1.25}])
 hrule(s,0.92,5.95,11.5,NAVY2,1.2)
 for i,(v,l) in enumerate([("74,504","LINEUPS BUILT"),("1976–2025","SEASONS"),
@@ -109,14 +109,14 @@ for i,(v,l) in enumerate([("74,504","LINEUPS BUILT"),("1976–2025","SEASONS"),
 s=slide(PAPER)
 kicker(s,0.92,0.7,"What we'll cover")
 headline(s,"A tour, start to finish")
-text(s,0.92,1.95,11.3,0.5,[{"t":"No baseball or statistics background needed — "
+text(s,0.92,1.95,11.3,0.5,[{"t":"No baseball or statistics background needed, "
     "every idea is built up from scratch.","sz":15,"c":GRAY,"font":SANS}])
 hrule(s,0.92,2.55,11.5)
 ag=[("01","The big idea","What this project is, in one breath"),
     ("02","Baseball, briefly","Lineups, positions, and why order matters"),
-    ("03","Smarter statistics","Why batting average isn't enough — and what beats it"),
-    ("04","Building a lineup","Turning numbers into the best possible nine"),
-    ("05","Proving it works","How we tested the model against the experts"),
+    ("03","The statistics that matter","Why batting average isn't enough, and what beats it"),
+    ("04","Behind the build","The tools, data, and pipeline that made it real"),
+    ("05","Lineups & proof","Building the best nine and testing it against the experts"),
     ("06","The experiment","An honest look at an optimization that failed")]
 for i,(n,h,d) in enumerate(ag):
     cx=0.92+(i%2)*6.0; cy=2.85+(i//2)*1.35
@@ -131,13 +131,13 @@ s=slide(NAVY)
 kicker(s,0.92,0.9,"The big idea",c=BRICKL)
 text(s,0.9,1.7,11.6,2.6,[
     {"t":"For every single day of the last 50 years, this system picks the "
-        "best 9-player lineup in baseball —","sz":30,"b":True,"c":ICE,"font":SERIF,"lh":1.2,"sa":10},
-    {"t":"using only the information that existed on that day, and then proves "
+        "best 9-player lineup in baseball.","sz":30,"b":True,"c":ICE,"font":SERIF,"lh":1.2,"sa":10},
+    {"t":"It uses only the information that existed on that day, then proves "
         "the picks are right.","sz":30,"b":True,"c":BRICKL,"font":SERIF,"lh":1.2}])
 hrule(s,0.92,5.2,11.5,NAVY2,1.2)
 text(s,0.92,5.5,11.4,1.2,[
     {"t":"Think of it as a time machine for baseball decisions: drop in any "
-        "date — say, July 4th, 1991 — and it reconstructs who the smartest "
+        "date, say, July 4th, 1991, and it reconstructs who the smartest "
         "possible manager would have put on the field, judged by how much they "
         "actually helped score runs.","sz":15,"c":MIST,"font":SANS,"lh":1.3}])
 pagenum(s,dark=True)
@@ -171,15 +171,15 @@ s=slide(PAPER)
 kicker(s,0.92,0.7,"Smarter statistics")
 headline(s,"Why “batting average” isn't enough")
 text(s,0.92,1.95,11.3,0.85,[{"t":"For a century, players were judged by batting "
-    "average — hits divided by at-bats. But it treats every hit the same and "
+    "average, hits divided by at-bats. But it treats every hit the same and "
     "ignores most of what wins games.","sz":15.5,"c":GRAY,"font":SANS,"lh":1.25}])
 hrule(s,0.92,3.0,11.5)
 flaws=[("A single = a home run?","Batting average counts a soft single exactly "
         "the same as a grand slam. Obviously they're not equal."),
        ("Walks are invisible","Draw a walk and reach base? Batting average "
-        "ignores it entirely — yet a runner on base is a runner on base."),
+        "ignores it entirely, yet a runner on base is a runner on base."),
        ("Bases & baserunning vanish","Stealing bases, taking the extra base on "
-        "a hit — none of it shows up. Yet it directly creates runs.")]
+        "a hit, none of it shows up. Yet it directly creates runs.")]
 for i,(h,d) in enumerate(flaws):
     cx=0.92+i*3.92; cy=3.3
     rect(s,cx,cy,3.7,2.7,CARD,line=HAIR,lw=1)
@@ -194,14 +194,14 @@ pagenum(s)
 # ============================================================ 6 — wOBA (cornerstone)
 s=slide(PAPER)
 kicker(s,0.92,0.7,"The cornerstone stat")
-headline(s,"wOBA — weighted on-base average")
+headline(s,"wOBA: weighted on-base average")
 hrule(s,0.92,1.85,11.5)
 text(s,0.92,2.05,6.2,0.5,[{"t":"The question it answers","sz":12,"b":True,"c":BRICK,"font":SANS,"spc":1}])
 text(s,0.92,2.4,6.2,1.0,[{"t":"“How much did everything this hitter did "
     "actually help the team score?”","sz":18,"c":INK,"font":SERIF,"i":True,"lh":1.2}])
 text(s,0.92,3.5,6.2,0.5,[{"t":"How it works","sz":12,"b":True,"c":BRICK,"font":SANS,"spc":1}])
-text(s,0.92,3.85,6.2,2.0,[{"t":"Every outcome — walk, single, double, triple, "
-    "home run — is given a point value equal to the runs it really produces, "
+text(s,0.92,3.85,6.2,2.0,[{"t":"Every outcome, walk, single, double, triple, "
+    "home run, is given a point value equal to the runs it really produces, "
     "measured across millions of plays. A home run is worth far more than a "
     "walk; a double more than a single. Add it all up and you get one number "
     "that captures a hitter's complete offensive value.","sz":13.5,"c":GRAY,"font":SANS,"lh":1.3}])
@@ -218,7 +218,7 @@ for v,l,_,c in scale:
     text(s,9.2,yy,3.1,0.5,[{"t":l,"sz":13.5,"c":ICE,"font":SANS}],anchor=MSO_ANCHOR.MIDDLE)
     yy+=0.74
 plain_box(s,0.92,6.05,11.5,0.95,"In plain terms",
-    "Like a points system in fantasy football — a touchdown is worth more than "
+    "Like a points system in fantasy football, a touchdown is worth more than "
     "a first down. wOBA gives each baseball outcome its fair point value, so one "
     "number ranks total offense.")
 pagenum(s)
@@ -227,7 +227,7 @@ pagenum(s)
 # ============================================================ 7 — wRC+ & ERAS
 s=slide(PAPER)
 kicker(s,0.92,0.7,"Comparing across time")
-headline(s,"wRC+ — putting every era on one scale")
+headline(s,"wRC+: putting every era on one scale")
 hrule(s,0.92,1.85,11.5)
 text(s,0.92,2.05,6.3,1.6,[
     {"t":"A .300 hitter in 1968 (a pitcher's era) was far more impressive than "
@@ -251,7 +251,7 @@ plain_box(s,0.92,4.85,11.5,1.05,"The analogy: grading on a curve",
     "separately lets a 1976 hitter and a 2025 hitter be compared fairly.")
 text(s,0.92,6.15,11.4,0.6,[{"t":"This “curve everyone against their own season” "
     "idea (statisticians call it standardizing) is used for every stat in the "
-    "model — it's what makes 50-year comparisons honest.","sz":12.5,"c":GRAY,"font":SANS,"i":True,"lh":1.2}])
+    "model, it's what makes 50-year comparisons honest.","sz":12.5,"c":GRAY,"font":SANS,"i":True,"lh":1.2}])
 pagenum(s)
 
 
@@ -268,7 +268,7 @@ trio=[("ISO","Power","Isolated Power strips out singles and measures only "
       ("BB% − K%","Patience","Walk rate minus strikeout rate. Walks reach base "
        "for free; strikeouts are wasted at-bats. A positive number means a "
        "disciplined, tough-to-fool hitter."),
-      ("BsR","Legs","Baserunning Runs — value added after reaching base: "
+      ("BsR","Legs","Baserunning Runs, value added after reaching base: "
        "steals, taking the extra base, smart reads. Most stats ignore this "
        "entirely; the model doesn't.")]
 for i,(n,cat,d) in enumerate(trio):
@@ -300,10 +300,99 @@ rect(s,0.92,4.55,0.06,1.05,BRICK)
 text(s,1.22,4.7,11.0,0.3,[{"t":"THE ANALOGY: A CREDIT SCORE","sz":10.5,"b":True,"c":BRICKL,"font":SANS,"spc":1.5}])
 text(s,1.22,5.04,11.0,0.5,[{"t":"Your credit score blends income, debt, and "
     "payment history into one number. The composite blends five baseball skills "
-    "into one — so players can be ranked head-to-head.","sz":13.5,"c":ICE,"font":SANS,"i":True,"lh":1.2}])
+    "into one, so players can be ranked head-to-head.","sz":13.5,"c":ICE,"font":SANS,"i":True,"lh":1.2}])
 text(s,0.92,5.85,11.4,0.9,[{"t":"The weights (how much each stat counts) were "
-    "later stress-tested by an automated experiment — more on that near the "
+    "later stress-tested by an automated experiment, more on that near the "
     "end, including why trying to “improve” them mostly failed.","sz":13,"c":MIST,"font":SANS,"lh":1.25}])
+pagenum(s,dark=True)
+
+
+# ====================================================== BEHIND THE BUILD (divider)
+s=slide(NAVY)
+rect(s,0.92,0.92,3.0,0.02,BRICK)
+text(s,0.92,1.05,9,0.4,[{"t":"PART TWO","sz":12,"b":True,"c":BRICKL,"font":SANS,"spc":3}])
+text(s,0.88,2.7,11.4,1.6,[
+    {"t":"Behind the build","sz":52,"b":True,"c":ICE,"font":SERIF,"sa":6},
+    {"t":"The tools, the data, and the pipeline that turned an idea into 50 "
+        "years of working analytics.","sz":18,"c":MIST,"font":SERIF,"i":True,"lh":1.25}])
+hrule(s,0.92,5.0,11.5,NAVY2,1.2)
+text(s,0.92,5.25,11.4,1.3,[{"t":"None of this came out of a box. Every number "
+    "in this project was downloaded from public archives, parsed from raw "
+    "files, and computed from scratch in code. Here's exactly how.","sz":15,
+    "c":MIST,"font":SANS,"lh":1.3}])
+pagenum(s,dark=True)
+
+
+# ====================================================== THE TOOLKIT
+s=slide(PAPER)
+kicker(s,0.92,0.7,"Behind the build")
+headline(s,"The toolkit")
+text(s,0.92,1.95,11.3,0.55,[{"t":"Four programs handled the entire project, "
+    "from raw downloads to the final dashboard.","sz":15,"c":GRAY,"font":SANS}])
+hrule(s,0.92,2.55,11.5)
+tools=[("R and RStudio","R is a programming language for data and statistics, "
+        "and RStudio is the application I wrote it in. All of the math behind "
+        "the rankings and lineups lives in about a dozen R scripts here."),
+       ("Terminal","The Mac command line. I used it to download the season "
+        "data archives, run the file-parsing program, and set up the job that "
+        "refreshes the 2026 lineup each morning."),
+       ("Chadwick","A free program that converts Retrosheet's raw game files "
+        "into clean tables a computer can read. I installed it through Terminal. "
+        "The play-by-play is unusable without it."),
+       ("Git","Version control. It saved a snapshot of the project after every "
+        "change, so when one experiment crashed and wiped the database, I "
+        "restored all 327 files in seconds.")]
+for i,(n,d) in enumerate(tools):
+    cx=0.92+(i%2)*6.0; cy=2.85+(i//2)*1.95
+    rect(s,cx,cy,5.7,1.72,CARD,line=HAIR,lw=1)
+    text(s,cx+0.3,cy+0.22,5.1,0.45,[{"t":n,"sz":17,"b":True,"c":INK,"font":SERIF}])
+    text(s,cx+0.3,cy+0.72,5.15,0.9,[{"t":d,"sz":12,"c":GRAY,"font":SANS,"lh":1.22}])
+pagenum(s)
+
+
+# ====================================================== THE DATA SOURCES
+s=slide(PAPER)
+kicker(s,0.92,0.7,"Behind the build")
+headline(s,"Where the data came from")
+text(s,0.92,1.95,11.3,0.85,[{"t":"I used four sources, all free, public, and "
+    "legal. I avoided Baseball-Reference on purpose, because scraping its data "
+    "violates the site's terms of service.","sz":15,"c":GRAY,"font":SANS,"lh":1.25}])
+hrule(s,0.92,3.05,11.5)
+src=[("Retrosheet","Play-by-play records for every game back to 1916. I "
+      "downloaded one file per season and parsed them into 9.5 million rows."),
+     ("Lahman Database","A long-trusted archive of season stats for every "
+      "player in history. It served as the backbone reference table."),
+     ("FanGraphs","The industry-standard analytics site. I used its run-value "
+      "weights, and checked my numbers against its published figures."),
+     ("MLB Stats API","The league's own live data feed. It powers the 2026 "
+      "lineup that updates with current numbers every morning.")]
+for i,(n,d) in enumerate(src):
+    cy=3.3+i*0.85
+    text(s,0.95,cy,2.6,0.7,[{"t":n,"sz":16,"b":True,"c":BRICK,"font":SERIF}],anchor=MSO_ANCHOR.MIDDLE)
+    text(s,3.7,cy,8.7,0.7,[{"t":d,"sz":13,"c":GRAY,"font":SANS,"lh":1.18}],anchor=MSO_ANCHOR.MIDDLE)
+    if i<3: hrule(s,0.95,cy+0.78,11.45,HAIRL)
+pagenum(s)
+
+
+# ====================================================== THE PIPELINE
+s=slide(NAVY)
+kicker(s,0.92,0.7,"Behind the build",c=BRICKL)
+headline(s,"From raw files to a finished lineup",c=ICE)
+text(s,0.92,1.9,11.3,0.5,[{"t":"Every piece of data moves through the same six "
+    "steps, start to finish.","sz":14,"c":MIST,"font":SANS}])
+hrule(s,0.92,2.5,11.5,NAVY2,1.2)
+pipe=[("Download","I pull 50 seasons of raw game files from the archives."),
+      ("Parse","Chadwick converts those files into 9.5 million rows of plays."),
+      ("Store","Everything is saved in a fast format so it never rebuilds."),
+      ("Compute","R calculates every stat as of every date, with no peeking ahead."),
+      ("Optimize","The best nine and the batting order are solved for each day."),
+      ("Publish","Results feed 327 files, the dashboard, and the daily update.")]
+for i,(h,d) in enumerate(pipe):
+    cy=2.8+i*0.66
+    text(s,0.95,cy,0.55,0.55,[{"t":f"{i+1}","sz":18,"b":True,"c":BRICKL,"font":SERIF}],anchor=MSO_ANCHOR.MIDDLE)
+    text(s,1.6,cy,2.4,0.55,[{"t":h,"sz":15,"b":True,"c":ICE,"font":SERIF}],anchor=MSO_ANCHOR.MIDDLE)
+    text(s,4.1,cy,8.3,0.55,[{"t":d,"sz":13.5,"c":MIST,"font":SANS}],anchor=MSO_ANCHOR.MIDDLE)
+    if i<5: hrule(s,0.95,cy+0.62,11.45,NAVY2,0.75)
 pagenum(s,dark=True)
 
 
@@ -317,14 +406,14 @@ text(s,0.92,1.95,11.3,1.0,[{"t":"The hardest part of doing this honestly: when "
 hrule(s,0.92,3.05,11.5)
 text(s,0.92,3.3,5.7,2.4,[
     {"t":"Why it matters","sz":12,"b":True,"c":BRICK,"font":SANS,"spc":1,"sa":6},
-    {"t":"It would be easy — and meaningless — to pick great players using "
+    {"t":"It would be easy, and meaningless, to pick great players using "
         "stats from the full season we already know. That's cheating with "
         "hindsight.","sz":13.5,"c":GRAY,"font":SANS,"lh":1.3,"sa":8},
     {"t":"Real value comes from deciding with only what was knowable at the "
-        "time — exactly the position a real manager is in.","sz":13.5,"c":GRAY,"font":SANS,"lh":1.3}])
+        "time, exactly the position a real manager is in.","sz":13.5,"c":GRAY,"font":SANS,"lh":1.3}])
 plain_box(s,6.9,3.3,5.5,2.4,"The analogy: a weather forecast",
     "Predicting tomorrow using only today's data is a real forecast. Peeking at "
-    "tomorrow's actual weather first isn't forecasting — it's just copying the "
+    "tomorrow's actual weather first isn't forecasting, it's just copying the "
     "answer. The model always forecasts, never copies. (We later proved this "
     "with zero leakage.)")
 pagenum(s)
@@ -343,11 +432,11 @@ text(s,0.92,3.25,5.7,2.3,[
     {"t":"The engine solves a classic matching problem: assign one player to "
         "each of the nine positions so the total value is as high as possible.","sz":13.5,"c":GRAY,"font":SANS,"lh":1.3,"sa":8},
     {"t":"It uses a proven method (the “Hungarian algorithm”) that checks the "
-        "trade-offs and guarantees the single best combination — not just a "
+        "trade-offs and guarantees the single best combination, not just a "
         "good guess.","sz":13.5,"c":GRAY,"font":SANS,"lh":1.3}])
 plain_box(s,6.9,3.25,5.5,2.3,"The analogy: a seating chart",
     "Like seating wedding guests so everyone's at the right table and overall "
-    "happiness is highest — you can't just put your favorite people anywhere. "
+    "happiness is highest, you can't just put your favorite people anywhere. "
     "The math finds the arrangement that works best as a whole.")
 pagenum(s)
 
@@ -357,7 +446,7 @@ s=slide(PAPER)
 kicker(s,0.92,0.7,"Building the lineup")
 headline(s,"Then: who bats where?")
 text(s,0.92,1.95,11.3,0.55,[{"t":"Picking the nine is half the job. The order "
-    "they hit in matters too — and follows real strategy.","sz":15,"c":GRAY,"font":SANS}])
+    "they hit in matters too, and follows real strategy.","sz":15,"c":GRAY,"font":SANS}])
 hrule(s,0.92,2.55,11.5)
 order=[("1–2","Set the table","Get-on-base specialists who create chances for "
         "the big bats behind them."),
@@ -378,7 +467,7 @@ pagenum(s)
 s=slide(NAVY)
 kicker(s,0.92,0.7,"See it in action",c=BRICKL)
 headline(s,"A lineup the engine produced",c=ICE,y=1.0)
-text(s,0.92,1.8,11.3,0.5,[{"t":"The optimal nine for July 15, 2001 — in batting "
+text(s,0.92,1.8,11.3,0.5,[{"t":"The optimal nine for July 15, 2001, in batting "
     "order, with each player's wOBA and wRC+.","sz":13.5,"c":MIST,"font":SANS}])
 hrule(s,0.92,2.4,11.5,NAVY2,1.2)
 for cx,w,t in [(0.95,0.7,"#"),(1.7,1.3,"POS"),(3.0,5.2,"PLAYER"),(8.4,2.0,"wOBA"),(10.6,1.9,"wRC+")]:
@@ -404,11 +493,11 @@ s=slide(PAPER)
 kicker(s,0.92,0.7,"Going deeper")
 headline(s,"Six more advanced stats")
 text(s,0.92,1.95,11.3,0.55,[{"t":"On top of the core five, the engine computes "
-    "six advanced metrics — each one explained in a phrase.","sz":15,"c":GRAY,"font":SANS}])
+    "six advanced metrics, each one explained in a phrase.","sz":15,"c":GRAY,"font":SANS}])
 hrule(s,0.92,2.55,11.5)
 adv=[("wRAA","Runs a hitter added above an average player."),
      ("wRC","Total runs a hitter created, start to finish."),
-     ("Off","Overall offensive value — hitting plus baserunning."),
+     ("Off","Overall offensive value, hitting plus baserunning."),
      ("OPS+","A quick all-in-one, curved to the league (100 = avg)."),
      ("GPA","A cleaner version of the classic OPS measure."),
      ("WPA","How much each at-bat shifted the team's odds of winning.")]
@@ -434,7 +523,7 @@ text(s,1.2,4.2,5.1,1.3,[{"t":"1 · Is it accurate?","sz":17,"b":True,"c":ICE,"fo
         "professionals trust?","sz":13,"c":MIST,"font":SANS,"lh":1.25}])
 rect(s,6.8,4.0,5.6,1.7,NAVY2); rect(s,6.8,4.0,0.06,1.7,BRICK)
 text(s,7.08,4.2,5.0,1.3,[{"t":"2 · Does it predict?","sz":17,"b":True,"c":ICE,"font":SERIF,"sa":5},
-    {"t":"Does it actually forecast future performance — or just describe the "
+    {"t":"Does it actually forecast future performance, or just describe the "
         "past after the fact?","sz":13,"c":MIST,"font":SANS,"lh":1.25}])
 text(s,0.92,6.1,11.4,0.6,[{"t":"The second question is the hard one. Many models "
     "look smart and predict nothing.","sz":13.5,"c":MIST,"font":SANS,"i":True}])
@@ -445,7 +534,7 @@ pagenum(s,dark=True)
 s=slide(PAPER)
 kicker(s,0.92,0.7,"Proving it works")
 headline(s,"It agrees with the experts")
-text(s,0.92,1.95,11.3,0.55,[{"t":"“Correlation” runs 0 to 1 — how closely two "
+text(s,0.92,1.95,11.3,0.55,[{"t":"“Correlation” runs 0 to 1, how closely two "
     "things move together. Above ~0.7 is strong; baseball's future is noisy, so "
     "even 0.44 is genuinely good.","sz":14,"c":GRAY,"font":SANS,"lh":1.2}])
 cd=CategoryChartData()
@@ -484,7 +573,7 @@ text(s,0.92,1.95,11.3,0.9,[{"t":"With everything working, we tried one more "
     "thing: an automated experiment loop (“autoresearch”) to search for a "
     "better set of stats than the original five.","sz":15.5,"c":GRAY,"font":SANS,"lh":1.3}])
 hrule(s,0.92,3.05,11.5)
-loop=[("CHANGE","Adjust one ingredient — say, swap or reweight a stat."),
+loop=[("CHANGE","Adjust one ingredient, say, swap or reweight a stat."),
       ("TEST","Score the new version on 300 real days it hasn't seen."),
       ("COMPARE","Did it beat the previous best? Keep it or throw it out."),
       ("REPEAT","Do it again. And again. Let evidence decide.")]
@@ -493,7 +582,7 @@ for i,(h,d) in enumerate(loop):
     text(s,0.95,cy,2.0,0.6,[{"t":h,"sz":15,"b":True,"c":BRICK,"font":SANS,"spc":1}],anchor=MSO_ANCHOR.MIDDLE)
     text(s,3.1,cy,9.3,0.6,[{"t":d,"sz":13.5,"c":GRAY,"font":SANS}],anchor=MSO_ANCHOR.MIDDLE)
     if i<3: hrule(s,0.95,cy+0.72,11.45,HAIRL)
-text(s,0.92,6.85,11,0.3,[{"t":"It's the scientific method, automated — and "
+text(s,0.92,6.85,11,0.3,[{"t":"It's the scientific method, automated, and "
     "designed to stop you from fooling yourself.","sz":12.5,"c":GRAY,"font":SANS,"i":True}])
 pagenum(s)
 
@@ -501,9 +590,9 @@ pagenum(s)
 # ============================================================ 18 — RESULT (dark + chart)
 s=slide(NAVY)
 kicker(s,0.92,0.7,"The honest result",c=BRICKL)
-headline(s,"It barely moved — and that's the finding",c=ICE)
+headline(s,"It barely moved, and that is the finding",c=ICE)
 text(s,0.92,1.9,11.3,0.5,[{"t":"Nine experiments. The “best” new recipe beat the "
-    "original by 0.8 points out of 100 — basically a rounding error.","sz":14,"c":MIST,"font":SANS}])
+    "original by 0.8 points out of 100, basically a rounding error.","sz":14,"c":MIST,"font":SANS}])
 cd=CategoryChartData()
 cd.categories=["Original (5)","7 stats","3 stats","2 stats","Best found"]
 cd.add_series("Score out of 100",(62.88,63.01,63.67,63.64,63.71))
@@ -526,7 +615,7 @@ va.format.line.fill.background()
 rect(s,8.6,2.55,3.85,4.2,NAVY2); rect(s,8.6,2.55,0.06,4.2,BRICK)
 text(s,8.9,2.75,3.35,3.85,[
     {"t":"What happened","sz":15,"b":True,"c":BRICKL,"font":SERIF,"sa":7},
-    {"t":"Fewer, simpler stats edged ahead — but the gain was noise.","sz":13,"c":ICE,"font":SANS,"lh":1.2,"sa":8},
+    {"t":"Fewer, simpler stats edged ahead, but the gain was noise.","sz":13,"c":ICE,"font":SANS,"lh":1.2,"sa":8},
     {"t":"Worse, the final update crashed and wiped the database mid-run "
         "(safely restored).","sz":13,"c":ICE,"font":SANS,"lh":1.2,"sa":8},
     {"t":"The optimization never shipped. By its own goal, it failed.","sz":13,
@@ -540,11 +629,11 @@ kicker(s,0.92,0.7,"Why failure was useful")
 headline(s,"A “failed” experiment that paid off")
 hrule(s,0.92,1.95,11.5)
 lessons=[("The model was already good","The original five stats weren't the "
-          "weak link — now proven, not just assumed."),
+          "weak link, now proven, not just assumed."),
          ("More isn't better","Seven overlapping stats added nothing; they all "
           "measured the same thing in different clothes."),
          ("Test before you ship","The crash came from changing one part without "
-          "checking what depended on it — a universal lesson."),
+          "checking what depended on it, a universal lesson."),
          ("Know when to stop","Chasing a 0.8-point flicker is chasing noise. "
           "Discipline is refusing to.")]
 for i,(h,d) in enumerate(lessons):
@@ -561,7 +650,7 @@ s=slide(PAPER)
 kicker(s,0.92,0.7,"The road ahead")
 headline(s,"Where automation can actually win")
 text(s,0.92,1.95,11.3,0.5,[{"t":"The lesson points to bigger, untested "
-    "questions — where real gains may still hide.","sz":15,"c":GRAY,"font":SANS}])
+    "questions, where real gains may still hide.","sz":15,"c":GRAY,"font":SANS}])
 hrule(s,0.92,2.5,11.5)
 ideas=[("Add defense","Right now it's all hitting. Folding in fielding could "
         "change the lineups meaningfully.","HIGH"),
@@ -587,13 +676,13 @@ rect(s,0.92,0.92,3.0,0.02,BRICK)
 text(s,0.92,1.05,8,0.4,[{"t":"IN SUMMARY","sz":12,"b":True,"c":BRICKL,"font":SANS,"spc":3}])
 text(s,0.88,1.7,11.4,1.0,[{"t":"What was built","sz":44,"b":True,"c":ICE,"font":SERIF}])
 pts=["A system that picks the best MLB lineup for any day in 50 years.",
-     "Built on stats that measure what actually scores runs — explained simply.",
+     "Built on stats that measure what actually scores runs, explained simply.",
      "Validated 13 ways, including a proof it never cheats with hindsight.",
      "A live 2026 version that updates itself every day.",
      "And the judgment to tell a real improvement from random noise."]
 yy=3.05
 for p in pts:
-    text(s,1.0,yy,0.4,0.5,[{"t":"—","sz":16,"b":True,"c":BRICKL,"font":SANS}])
+    text(s,1.0,yy,0.4,0.5,[{"t":", ","sz":16,"b":True,"c":BRICKL,"font":SANS}])
     text(s,1.5,yy,10.9,0.5,[{"t":p,"sz":16,"c":ICE,"font":SANS,"lh":1.1}])
     yy+=0.66
 hrule(s,0.92,6.6,11.5,NAVY2,1.2)

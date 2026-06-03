@@ -1,13 +1,27 @@
+# ---- Regenerable data caches (downloaded / parsed; not in git) ----
 data/lahman/*
 data/retrosheet/*
 data/fangraphs/*
-out/lineups/*
-out/summaries/*
 !data/lahman/.gitkeep
 !data/retrosheet/.gitkeep
 !data/fangraphs/.gitkeep
+
+# ---- Generated outputs (rebuilt by running the pipeline) ----
+out/lineups/*
+out/lineups_v*/          # archived iteration versions, do not share
+out/summaries/*
+out/live_2026_lineup.csv
+out/live_refresh.log
+out/launchd*.log
 !out/lineups/.gitkeep
 !out/summaries/.gitkeep
+
+# ---- Presentation render artifacts ----
+presentation/ql/
+presentation/*.pdf
+~$*                       # MS Office lock files
+
+# ---- R / RStudio ----
 .Rhistory
 .RData
 .Ruserdata

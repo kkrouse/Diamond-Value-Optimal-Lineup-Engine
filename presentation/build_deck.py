@@ -466,17 +466,17 @@ pagenum(s)
 # ============================================================ 13 — SAMPLE OUTPUT (dark)
 s=slide(NAVY)
 kicker(s,0.92,0.7,"See it in action",c=BRICKL)
-headline(s,"A lineup the engine produced",c=ICE,y=1.0)
-text(s,0.92,1.8,11.3,0.5,[{"t":"The optimal nine for July 15, 2001, in batting "
-    "order, with each player's wOBA and wRC+.","sz":13.5,"c":MIST,"font":SANS}])
+headline(s,"Today's optimal lineup",c=ICE,y=1.0)
+text(s,0.92,1.8,11.3,0.5,[{"t":"The best nine in baseball right now (June 3, "
+    "2026), in batting order, with each player's wOBA and wRC+.","sz":13.5,"c":MIST,"font":SANS}])
 hrule(s,0.92,2.4,11.5,NAVY2,1.2)
 for cx,w,t in [(0.95,0.7,"#"),(1.7,1.3,"POS"),(3.0,5.2,"PLAYER"),(8.4,2.0,"wOBA"),(10.6,1.9,"wRC+")]:
     text(s,cx,2.55,w,0.4,[{"t":t,"sz":11,"b":True,"c":BRICKL,"font":SANS,"spc":1}],anchor=MSO_ANCHOR.MIDDLE)
-rows=[("1","CF","Larry Walker",".419","178"),("2","DH","Jason Giambi",".438","189"),
-      ("3","3B","Chipper Jones",".398","160"),("4","LF","Luis Gonzalez",".433","181"),
-      ("5","1B","Ryan Klesko",".375","148"),("6","SS","Rich Aurilia",".379","146"),
-      ("7","2B","Jose Vidro",".381","132"),("8","C","Paul Lo Duca",".381","136"),
-      ("9","RF","Brian Giles",".400","152")]
+rows=[("1","C","Ryan Jeffers",".405","164"),("2","DH","Yordan Alvarez",".436","185"),
+      ("3","LF","JJ Bleday",".422","175"),("4","1B","Ben Rice",".432","183"),
+      ("5","SS","CJ Abrams",".389","152"),("6","CF","Mike Trout",".385","149"),
+      ("7","3B","Junior Caminero",".378","145"),("8","2B","Xavier Edwards",".376","143"),
+      ("9","RF","Carlos Cortes",".395","156")]
 y=3.0
 for n,pos,name,woba,wrc in rows:
     text(s,0.95,y,0.7,0.4,[{"t":n,"sz":15,"b":True,"c":BRICKL,"font":SERIF}],anchor=MSO_ANCHOR.MIDDLE)

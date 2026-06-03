@@ -86,6 +86,20 @@ def plain_box(s,x,y,w,h,label,body,labelc=BRICK):
     text(s,x+0.3,y+0.16,w-0.55,0.3,[{"t":label.upper(),"sz":10.5,"b":True,"c":labelc,"font":SANS,"spc":1.5}])
     text(s,x+0.3,y+0.5,w-0.55,h-0.6,[{"t":body,"sz":13.5,"c":INK,"font":SANS,"lh":1.2,"i":True}])
 
+CODEBG=RGBColor(0x0B,0x18,0x24); CODEGREEN=RGBColor(0x6E,0xD0,0x9B)
+CODEBLUE=RGBColor(0x7F,0xB8,0xE6); CODEGRAY=RGBColor(0x8A,0x9A,0xA8)
+def code_block(s,x,y,w,h,title,code_lines):
+    """Dark monospace code panel. code_lines = list of (text, color)."""
+    rect(s,x,y,w,h,CODEBG,rounded=False)
+    rect(s,x,y,w,0.34,RGBColor(0x16,0x29,0x3A))
+    # window dots
+    for j,dc in enumerate([RGBColor(0xE0,0x6C,0x60),RGBColor(0xE0,0xB1,0x4F),RGBColor(0x6E,0xC0,0x6E)]):
+        o=s.shapes.add_shape(MSO_SHAPE.OVAL,Inches(x+0.18+j*0.22),Inches(y+0.11),Inches(0.12),Inches(0.12))
+        o.fill.solid(); o.fill.fore_color.rgb=dc; o.line.fill.background(); o.shadow.inherit=False
+    text(s,x+0.95,y+0.02,w-1.1,0.3,[{"t":title,"sz":10.5,"c":CODEGRAY,"font":"Consolas","spc":0.5}],anchor=MSO_ANCHOR.MIDDLE)
+    lines=[{"t":t,"sz":11.5,"c":c,"font":"Consolas","lh":1.32,"sa":0} for (t,c) in code_lines]
+    text(s,x+0.28,y+0.46,w-0.5,h-0.55,lines)
+
 
 # ============================================================ 1 — COVER
 s=slide(NAVY)
@@ -461,6 +475,37 @@ for i,(slot,h,d) in enumerate(order):
     text(s,5.5,cy,6.9,0.9,[{"t":d,"sz":13.5,"c":GRAY,"font":SANS,"lh":1.2}],anchor=MSO_ANCHOR.MIDDLE)
     if i<2: hrule(s,0.95,cy+1.05,11.45,HAIRL)
 pagenum(s)
+
+
+# ====================================================== HOW IT WORKS IN CODE (dark)
+s=slide(NAVY)
+kicker(s,0.92,0.7,"Under the hood",c=BRICKL)
+headline(s,"What it looks like in code",c=ICE,y=1.0)
+text(s,0.92,1.78,11.3,0.5,[{"t":"Two real commands. The first builds the whole "
+    "thing; the second pulls one day's lineup back out.","sz":13.5,"c":MIST,"font":SANS}])
+# Terminal block (left)
+code_block(s,0.92,2.45,5.55,2.0,"Terminal",[
+    ("# build 50 years of lineups",CODEGRAY),
+    ("$ Rscript main.R",ICE),
+    ("",ICE),
+    ("# how many were produced?",CODEGRAY),
+    ("$ ls out/lineups/*.csv | wc -l",ICE),
+    ("327",CODEGREEN)])
+# R block (right)
+code_block(s,6.85,2.45,5.6,2.0,"RStudio  ·  R",[
+    ("library(dplyr); library(readr)",CODEBLUE),
+    ('read_csv("lineups_2001-07.csv") |>',ICE),
+    ('  filter(asof_date ==',ICE),
+    ('         "2001-07-15") |>',ICE),
+    ("  select(position, player_name,",ICE),
+    ("         wOBA, wRC_plus)",ICE)])
+# the output it returns
+code_block(s,0.92,4.65,11.53,2.05,"Output",[
+    ("  position   player_name     wOBA   wRC+",CODEGRAY),
+    ("  3B         Chipper Jones   .398    171",CODEGREEN),
+    ("  LF         Luis Gonzalez   .433    209     ...and six more,",CODEGREEN),
+    ("  DH         Jason Giambi    .389    160     one per position",CODEGREEN)])
+pagenum(s,dark=True)
 
 
 # ============================================================ 13 — SAMPLE OUTPUT (dark)

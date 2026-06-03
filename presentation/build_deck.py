@@ -626,34 +626,30 @@ pagenum(s,dark=True)
 # ====================================================== HOW AUTORESEARCH RELATES TO CLAUDE
 s=slide(PAPER)
 kicker(s,0.92,0.7,"Under the hood")
-headline(s,"Where Claude fits, and what it costs")
+headline(s,"Where Claude fits, and what it cost")
 text(s,0.92,1.95,11.3,0.85,[{"t":"Autoresearch is a method from Anthropic, the "
-    "company behind the AI assistant Claude. Normally the loop spends money. "
-    "Our baseball version did not. Here is the honest accounting.","sz":15,
-    "c":GRAY,"font":SANS,"lh":1.25}])
+    "company behind the AI assistant Claude. The work split into two parts, and "
+    "only one of them cost money.","sz":15,"c":GRAY,"font":SANS,"lh":1.25}])
 hrule(s,0.92,3.05,11.5)
-# left: the normal (paid) way
-text(s,0.95,3.25,5.5,0.4,[{"t":"THE NORMAL WAY (PAID)","sz":11,"b":True,"c":BRICK,"font":SANS,"spc":1.5}])
-text(s,0.95,3.65,5.6,2.6,[
-    {"t":"In a standard autoresearch loop, an AI model acts as the judge that "
-        "scores each experiment. Every score is a request to Claude through the "
-        "Claude Console, the paid dashboard where you buy API access.","sz":13,
-        "c":GRAY,"font":SANS,"lh":1.28,"sa":8},
-    {"t":"You are billed per word the model reads and writes. Hundreds of "
-        "experiments can add up to real money, and it needs an API key to run.",
-        "sz":13,"c":GRAY,"font":SANS,"lh":1.28}])
-# right: our (free) way
-rect(s,6.8,3.25,5.6,3.0,TINT); rect(s,6.8,3.25,0.06,3.0,GREEN)
-text(s,7.1,3.45,5.0,0.4,[{"t":"OUR WAY (FREE)","sz":11,"b":True,"c":GREEN,"font":SANS,"spc":1.5}])
-text(s,7.1,3.85,5.0,2.3,[
-    {"t":"We replaced the paid AI judge with a short R script that grades each "
+# left: the AI-driven part (paid)
+rect(s,0.95,3.25,5.5,3.0,TINT); rect(s,0.95,3.25,0.06,3.0,BRICK)
+text(s,1.25,3.45,5.0,0.4,[{"t":"DRIVING THE LOOP, PAID","sz":11,"b":True,"c":BRICK,"font":SANS,"spc":1.5}])
+text(s,1.25,3.85,5.0,2.3,[
+    {"t":"Claude ran the experiment loop: forming each hypothesis, editing the "
+        "settings, and deciding what to keep. This used a Claude Console API "
+        "key, the paid account where you buy access.","sz":13,"c":INK,"font":SANS,"lh":1.28,"sa":8},
+    {"t":"It bills per word the model reads and writes, so the nine experiments "
+        "did cost a few dollars of API usage.","sz":13,"c":INK,"font":SANS,"lh":1.28}])
+# right: the grading part (free)
+text(s,6.9,3.25,5.5,0.4,[{"t":"GRADING THE RESULTS, FREE","sz":11,"b":True,"c":GREEN,"font":SANS,"spc":1.5}])
+text(s,6.9,3.65,5.5,2.6,[
+    {"t":"The scoring itself did not use the AI. A short R script graded every "
         "lineup against what the players actually did on the field.","sz":13,
-        "c":INK,"font":SANS,"lh":1.28,"sa":8},
-    {"t":"No API key, no Claude Console, no per-use charge. It runs on the "
-        "laptop for free, and the score is an exact number anyone can re-check.",
-        "sz":13,"c":INK,"font":SANS,"lh":1.28}])
-text(s,0.92,6.45,11.4,0.5,[{"t":"Same disciplined method, zero cost, and a "
-    "grade grounded in real baseball rather than an AI's opinion.","sz":13,
+        "c":GRAY,"font":SANS,"lh":1.28,"sa":8},
+    {"t":"That ran on the laptop for free, and produced an exact number anyone "
+        "can re-check, rather than an AI's opinion.","sz":13,"c":GRAY,"font":SANS,"lh":1.28}])
+text(s,0.92,6.45,11.4,0.5,[{"t":"Bottom line: a few dollars of Claude API usage "
+    "to run the experiments, with the grading itself done for free in R.","sz":13,
     "c":BRICK,"font":SANS,"i":True}])
 pagenum(s)
 
@@ -662,8 +658,8 @@ pagenum(s)
 s=slide(NAVY)
 kicker(s,0.92,0.7,"Under the hood",c=BRICKL)
 headline(s,"So what was the point?",c=ICE)
-text(s,0.92,1.95,11.3,0.55,[{"t":"If it cost nothing and changed nothing, why "
-    "do it at all? Three real reasons.","sz":15,"c":MIST,"font":SANS}])
+text(s,0.92,1.95,11.3,0.55,[{"t":"If it cost a little and changed almost "
+    "nothing, why do it at all? Three real reasons.","sz":15,"c":MIST,"font":SANS}])
 hrule(s,0.92,2.55,11.5,NAVY2,1.2)
 pts=[("To test a real question","Could a different mix of stats beat the "
       "original five? The only honest way to know is to try it and measure, "
@@ -742,7 +738,7 @@ pts=["A system that picks the best MLB lineup for any day in 50 years.",
      "And the judgment to tell a real improvement from random noise."]
 yy=3.05
 for p in pts:
-    text(s,1.0,yy,0.4,0.5,[{"t":", ","sz":16,"b":True,"c":BRICKL,"font":SANS}])
+    text(s,1.0,yy,0.4,0.5,[{"t":"–","sz":16,"b":True,"c":BRICKL,"font":SANS}])
     text(s,1.5,yy,10.9,0.5,[{"t":p,"sz":16,"c":ICE,"font":SANS,"lh":1.1}])
     yy+=0.66
 hrule(s,0.92,6.6,11.5,NAVY2,1.2)

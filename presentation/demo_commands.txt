@@ -1,0 +1,58 @@
+DIAMOND VALUE — DEMO COMMANDS (copy/paste ready)
+=================================================
+All commands run from the project root:
+    cd /Users/kylekrousejr/baseball-lineup-engine
+
+
+-------------------------------------------------
+1) TERMINAL — build everything (50 years of lineups)
+-------------------------------------------------
+Rscript main.R
+
+
+-------------------------------------------------
+2) TERMINAL — how many lineup files were produced?
+-------------------------------------------------
+ls out/lineups/*.csv | wc -l
+# -> 327
+
+
+-------------------------------------------------
+3) TERMINAL — peek at one day without opening R
+-------------------------------------------------
+grep "2001-07-15" out/lineups/lineups_2001-07.csv | cut -d, -f2,4,7,8
+
+
+-------------------------------------------------
+4) RSTUDIO / R — pull one specific day's optimal lineup
+-------------------------------------------------
+library(dplyr)
+library(readr)
+
+read_csv("out/lineups/lineups_2001-07.csv", show_col_types = FALSE) |>
+  filter(asof_date == "2001-07-15") |>
+  select(position, player_name, wOBA, wRC_plus)
+
+
+-------------------------------------------------
+5) RSTUDIO / R — today's live optimal lineup, in batting order
+-------------------------------------------------
+library(dplyr); library(readr)
+source("R/09_batting_order.R")
+
+read_csv("out/live_2026_lineup.csv", show_col_types = FALSE) |>
+  assign_batting_order() |>
+  select(bat_order, position, player_name, wOBA, wRC_plus)
+
+
+-------------------------------------------------
+6) RSTUDIO / R — launch the interactive dashboard
+-------------------------------------------------
+library(shiny)
+runApp("app.R", launch.browser = TRUE)
+
+
+-------------------------------------------------
+7) TERMINAL — refresh today's lineup from the live MLB feed
+-------------------------------------------------
+Rscript refresh_live.R

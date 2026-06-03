@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Value — Demo Commands</title>
+<style>
+  :root{
+    --navy:#142a3d; --navy2:#1d3a52; --ink:#1a2631; --gray:#5c6b7a;
+    --brick:#b03a2e; --paper:#fbfcfd; --hair:#e3e8ee; --code:#0b1824;
+    --green:#2e7d5b; --codegreen:#6ed09b; --ice:#ecf1f6;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Calibri,sans-serif;line-height:1.45;}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 28px 80px;}
+  .eyebrow{color:var(--brick);font-weight:700;font-size:13px;letter-spacing:2px;
+    text-transform:uppercase;margin-bottom:6px;}
+  h1{font-family:Georgia,serif;font-size:38px;margin:0 0 6px;color:var(--ink);}
+  .sub{color:var(--gray);font-size:16px;margin:0 0 8px;}
+  .root{display:inline-block;background:#eef2f6;border:1px solid var(--hair);
+    border-radius:6px;padding:6px 12px;font-family:Consolas,monospace;
+    font-size:13px;color:var(--ink);margin:10px 0 32px;}
+  .card{background:#fff;border:1px solid var(--hair);border-radius:10px;
+    margin:0 0 22px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .card h2{margin:0;font-family:Georgia,serif;font-size:17px;color:var(--ink);
+    padding:16px 18px 4px;}
+  .card p{margin:0;color:var(--gray);font-size:13.5px;padding:0 18px 12px;}
+  .codewrap{position:relative;background:var(--code);}
+  .tag{position:absolute;top:10px;left:16px;color:#8a9aa8;font-size:11px;
+    font-family:Consolas,monospace;letter-spacing:.5px;}
+  pre{margin:0;padding:34px 18px 18px;color:var(--ice);font-family:Consolas,
+    "SF Mono",monospace;font-size:13.5px;line-height:1.55;overflow-x:auto;
+    white-space:pre;}
+  .cm{color:#8a9aa8;}      /* comment */
+  .ok{color:var(--codegreen);} /* output */
+  .copy{position:absolute;top:8px;right:8px;background:#1d3a52;color:#cfe3fb;
+    border:1px solid #2c4f6e;border-radius:6px;padding:6px 12px;font-size:12px;
+    font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;}
+  .copy:hover{background:#26496a;}
+  .copy.done{background:var(--green);color:#fff;border-color:var(--green);}
+  footer{color:var(--gray);font-size:12.5px;margin-top:30px;
+    border-top:1px solid var(--hair);padding-top:16px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Diamond Value · Optimal Lineup Engine</div>
+  <h1>Demo Commands</h1>
+  <p class="sub">Click <b>Copy</b> on any block, then paste into Terminal or RStudio.</p>
+  <div class="root">cd /Users/kylekrousejr/baseball-lineup-engine</div>
+
+  <!-- cards injected by JS from data below -->
+  <div id="cards"></div>
+
+  <footer>Every command here was run and verified before this page was made.
+  Tested against the live project on June 3, 2026.</footer>
+</div>
+
+<script>
+const BLOCKS = [
+  { title:"Build everything (50 years of lineups)", tag:"Terminal",
+    desc:"One command parses the data and builds every daily lineup.",
+    copy:"Rscript main.R",
+    html:`Rscript main.R` },
+
+  { title:"Count the lineup files", tag:"Terminal",
+    desc:"Confirms the full database was produced.",
+    copy:"ls out/lineups/*.csv | wc -l",
+    html:`ls out/lineups/*.csv | wc -l
+<span class="ok">     327</span>` },
+
+  { title:"Pull one specific day's lineup", tag:"RStudio · R",
+    desc:"The optimal nine for July 15, 2001, with their stats.",
+    copy:`library(dplyr)
+library(readr)
+
+read_csv("out/lineups/lineups_2001-07.csv", show_col_types = FALSE) |>
+  filter(asof_date == "2001-07-15") |>
+  select(position, player_name, wOBA, wRC_plus)`,
+    html:`<span class="cm">library(dplyr); library(readr)</span>
+
+read_csv("out/lineups/lineups_2001-07.csv") |>
+  filter(asof_date == "2001-07-15") |>
+  select(position, player_name, wOBA, wRC_plus)` },
+
+  { title:"Today's live lineup, in batting order", tag:"RStudio · R",
+    desc:"Current best nine from 2026 season-to-date numbers.",
+    copy:`library(dplyr); library(readr)
+source("R/09_batting_order.R")
+
+read_csv("out/live_2026_lineup.csv", show_col_types = FALSE) |>
+  assign_batting_order() |>
+  select(bat_order, position, player_name, wOBA, wRC_plus)`,
+    html:`<span class="cm">library(dplyr); library(readr)</span>
+source("R/09_batting_order.R")
+
+read_csv("out/live_2026_lineup.csv") |>
+  assign_batting_order() |>
+  select(bat_order, position, player_name, wOBA, wRC_plus)` },
+
+  { title:"Launch the interactive dashboard", tag:"RStudio · R",
+    desc:"Opens the full app in your browser.",
+    copy:`library(shiny)
+runApp("app.R", launch.browser = TRUE)`,
+    html:`<span class="cm">library(shiny)</span>
+runApp("app.R", launch.browser = TRUE)` },
+
+  { title:"Refresh today's lineup from the live MLB feed", tag:"Terminal",
+    desc:"Pulls current numbers and rebuilds the 2026 lineup.",
+    copy:"Rscript refresh_live.R",
+    html:`Rscript refresh_live.R` },
+];
+
+const root = document.getElementById('cards');
+BLOCKS.forEach((b,i)=>{
+  const card = document.createElement('div');
+  card.className='card';
+  card.innerHTML = `
+    <h2>${i+1}. ${b.title}</h2>
+    <p>${b.desc}</p>
+    <div class="codewrap">
+      <span class="tag">${b.tag}</span>
+      <button class="copy" data-i="${i}">Copy</button>
+      <pre>${b.html}</pre>
+    </div>`;
+  root.appendChild(card);
+});
+
+document.querySelectorAll('.copy').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const txt = BLOCKS[+btn.dataset.i].copy;
+    try{ await navigator.clipboard.writeText(txt); }
+    catch(e){ const t=document.createElement('textarea'); t.value=txt;
+      document.body.appendChild(t); t.select(); document.execCommand('copy');
+      document.body.removeChild(t); }
+    btn.textContent='Copied!'; btn.classList.add('done');
+    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('done'); }, 1400);
+  });
+});
+</script>
+</body>
+</html>

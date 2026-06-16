@@ -1,0 +1,10 @@
+bat_order,position,player_name,peak_season,wOBA,wRC_plus,ISO,composite
+1,DH,Paul O'Neill,1994,0.394,214,0.228,2.51
+2,2B,Joe Morgan,1976,0.363,188,0.221,2.72
+3,RF,George Brett,1983,0.362,182,0.238,2.5
+4,LF,Barry Bonds,2004,0.441,248,0.353,4.09
+5,1B,Mark McGwire,1992,0.36,198,0.269,2.64
+6,CF,Fred Lynn,1979,0.369,173,0.255,2.27
+7,C,Joe Mauer,2009,0.388,179,0.224,2.15
+8,3B,Chipper Jones,2008,0.39,189,0.203,2.24
+9,SS,Corey Seager,2023,0.377,173,0.256,1.86
